@@ -1,15 +1,24 @@
 const ROOT = self.registration.scope;
 const PREFIX = 'dayline-pwa:' + new URL(ROOT).pathname + ':';
-const CACHE_NAME = PREFIX + '4a2710c-1798017347148';
-const SHELL = ["./index.html","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon.svg","./manifest.webmanifest","./assets/browser-Bp7khWTh.js","./assets/grove-phone.webp","./assets/grove-summer.webp","./assets/index-CnhAinRZ.css","./assets/index-t7BVSTql.js","./assets/library-autumn.webp","./assets/library-phone.webp"];
+const CACHE_NAME = PREFIX + '0e33d2b-1798018913396';
+const SHELL = ["./index.html","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon.svg","./manifest.webmanifest","./assets/browser-Bco-NkpJ.js","./assets/flow-orb-reference.svg","./assets/grove-phone.webp","./assets/grove-summer.webp","./assets/index-BJgqkpjz.js","./assets/index-CkZ2LLM9.css","./assets/library-autumn.webp","./assets/library-phone.webp"];
+const INTEGRITY = {"./index.html":"sha256-XzImJwT621aRu5o5UREukIGrfBIxpaXh4EyIu0kL1Yg=","./apple-touch-icon.png":"sha256-vFIh9pbwB4t6T/10AxKE7R0FIWimgzn2Gpf6oUCzRNk=","./icon-192.png":"sha256-9w0UG2yyIiO2i/NylKEYKurb5MlxDQvPbrdspbExtpo=","./icon-512.png":"sha256-0QmzSV6sS9o4WRXiXPcfetf38k/pX0E2DJ9X9YuF1+c=","./icon.svg":"sha256-RfdAVAPNcN+xtzScjLKmG3gebYvOJBFctS2/TpdUvbY=","./manifest.webmanifest":"sha256-iQs+9emC2d8ameficheBONOEevyZ5e5Bq4FjUFTs2+U=","./assets/browser-Bco-NkpJ.js":"sha256-zZbxsL8jgRPaWmltcAjTce2XrWpU7WEfCZww3OoelqY=","./assets/flow-orb-reference.svg":"sha256-Vtjhpi+EU+vBDLA0n8C2TFztH7QeVcA6eeQ3NUR8c5M=","./assets/grove-phone.webp":"sha256-gzpwfiaszZPgXtjYyZmf1GtnasuYDEWSU/1WO4LhEsU=","./assets/grove-summer.webp":"sha256-I0GqggxVipA6TjubvRW43MesHV/Xgda4/UuIjtg/Ri0=","./assets/index-BJgqkpjz.js":"sha256-32L39s6rImWVzbEvwcYBmM960M6MbbmGebXwRGgahmA=","./assets/index-CkZ2LLM9.css":"sha256-oUy7T4Vs/7u+rrjWSs7mtY2TH38BjS5W77Fo8LZXBIk=","./assets/library-autumn.webp":"sha256-YCS1BUiBrqYU+aBXdlhEMrDp1/aWkELaup/xt/wsTA4=","./assets/library-phone.webp":"sha256-A17wH5HuI7vqy581WOs661WzUib7ANCZMDkiyrSq2OU="};
 const index = new URL('./index.html', ROOT).href;
 const named = new Set(SHELL.map(path => new URL(path, ROOT).href));
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Do not replace the working version on a partial install.
-    await cache.addAll(SHELL.map(path => new Request(new URL(path, ROOT), { cache: 'reload' })));
+    // Reject cross-release CDN responses, including a cached older index
+    // pointing at JS/CSS which this worker is not about to install.
+    await cache.addAll(SHELL.map(path => new Request(new URL(path, ROOT), {
+      cache: 'reload', integrity: INTEGRITY[path] || ''
+    })));
+    const html = await (await cache.match(index)).text();
+    const entries = SHELL.filter(path => /\/index-[\w-]+\.(?:js|css)$/.test(path));
+    if (entries.some(path => !html.includes('="' + path + '"'))) {
+      throw new Error('Dayline shell is from another release');
+    }
     await self.skipWaiting();
   })());
 });
@@ -37,7 +46,21 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(CACHE_NAME);
     const hit = await cache.match(key);
     if (hit) return hit;
-    const response = await fetch(key);
+    let response;
+    const path = './' + key.slice(ROOT.length);
+    try {
+      response = await fetch(key, { integrity: INTEGRITY[path] || '' });
+      if (!response.ok && campus) throw new Error('Wallpaper unavailable');
+    } catch (error) {
+      // A user can choose a different season while offline. Keep the
+      // appropriate day/night campus scene instead of a blank background.
+      if (campus) {
+        const fallback = path.startsWith('./assets/grove-') ? 'grove-summer' : 'library-autumn';
+        const image = await cache.match(ROOT + 'assets/' + fallback + '.webp');
+        if (image) return image;
+      }
+      throw error;
+    }
     if (response.ok && response.type === 'basic') {
       try { await cache.put(key, response.clone()); } catch { /* quota */ }
     }
