@@ -1,0 +1,134 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Dayline 私人计划投递",
+    "version": "1.0.0",
+    "description": "仅将用户明确要求投递的任务送入计划收件箱。不能读取数据或直接修改日程。"
+  },
+  "servers": [
+    { "url": "https://rygppwvfhzcvivkyigwz.supabase.co" }
+  ],
+  "paths": {
+    "/rest/v1/rpc/dayline_bridge_v1": {
+      "post": {
+        "operationId": "submitDaylineDraft",
+        "summary": "发送一份待确认的 Dayline 计划草稿",
+        "description": "仅在用户明确要求时执行。先展示拟发送的内容，按北京时间确定日期。不要发送聊天原文、密钥或额外信息。成功后提醒用户到 Dayline 收件箱预览并确认，任务尚未加入日程。",
+        "x-openai-isConsequential": true,
+        "security": [{ "plannerKey": [] }],
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "query",
+            "required": true,
+            "description": "固定使用此公开项目标识，严禁用个人投递密钥替换。",
+            "schema": {
+              "type": "string",
+              "enum": ["sb_publishable_cDn6x4M_JLtRMCj-06mpLg_lRl_qjTc"]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["p_action", "p_payload"],
+                "properties": {
+                  "p_action": { "type": "string", "enum": ["submit"] },
+                  "p_payload": { "$ref": "#/components/schemas/Draft" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已受理草稿。同一编号重复投递不会修改或恢复原草稿。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id"],
+                  "properties": { "id": { "type": "string", "format": "uuid" } }
+                }
+              }
+            }
+          },
+          "400": { "description": "请核对草稿格式、日期、时段、重复区间和收件箱容量。" },
+          "401": { "description": "请在 Dayline 检查计划投递授权，不要在聊天中询问密钥。" },
+          "403": { "description": "无有效的计划投递授权。" },
+          "default": { "description": "投递结果未确认。先查看收件箱，重试原草稿须沿用原编号。" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "plannerKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-dayline-key"
+      }
+    },
+    "schemas": {
+      "Draft": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "items"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "每份新草稿生成一个新 UUID。仅在重试完全相同的投递时复用。"
+          },
+          "title": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": { "$ref": "#/components/schemas/PlanItem" }
+          }
+        }
+      },
+      "PlanItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "date"],
+        "dependentRequired": {
+          "startTime": ["endTime"],
+          "endTime": ["startTime"],
+          "repeat": ["until"],
+          "until": ["repeat"]
+        },
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" },
+          "date": {
+            "type": "string", "format": "date", "pattern": "^[12][0-9]{3}-[0-9]{2}-[0-9]{2}$",
+            "description": "北京时间的任务日期或重复起始日。日期不明确时先向用户确认。"
+          },
+          "mode": { "type": "string", "enum": ["today", "long-term"], "description": "默认为日任务 today。长期目标选 long-term。" },
+          "startTime": {
+            "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "与 endTime 同填，同日 24 小时制 HH:mm。未指定时省略两项。"
+          },
+          "endTime": {
+            "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "同日且晚于 startTime。"
+          },
+          "repeat": {
+            "type": "string", "enum": ["daily", "weekdays", "weekly"],
+            "description": "依次表示每天、周一至周五、每周同一天。与 until 同填。"
+          },
+          "until": {
+            "type": "string", "format": "date", "pattern": "^[12][0-9]{3}-[0-9]{2}-[0-9]{2}$",
+            "description": "含当天，与 date 相隔 0 至 90 天。非重复任务省略此项与 repeat。"
+          },
+          "note": { "type": "string", "maxLength": 500, "description": "只写用户同意发送的任务备注。" }
+        }
+      }
+    }
+  }
+}
