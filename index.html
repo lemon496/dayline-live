@@ -12,6 +12,18 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="./assets/launch-1640x2360-light.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="./assets/launch-1640x2360-dark.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="./assets/launch-2360x1640-light.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="./assets/launch-2360x1640-dark.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="./assets/launch-1668x2388-light.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="./assets/launch-1668x2388-dark.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="./assets/launch-2388x1668-light.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="./assets/launch-2388x1668-dark.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="./assets/launch-1668x2420-light.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="./assets/launch-1668x2420-dark.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="./assets/launch-2420x1668-light.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="./assets/launch-2420x1668-dark.png" />
     <title>Dayline</title>
     <script>
       (() => {
@@ -24,26 +36,28 @@
     <style>
       html { --paper-start:#f7f4eb; --ink-start:#304b2c; background:var(--paper-start) }
       html[data-theme=dark] { --paper-start:#1e1b16; --ink-start:#f4d39a }
-      .first-light { position:fixed; inset:0; display:grid; place-content:center; justify-items:center;
+      html,body,#root { margin:0; height:100%; background:var(--paper-start) }
+      .first-light { position:fixed; inset:0; display:grid; place-items:center; overflow:hidden;
+        isolation:isolate; -webkit-text-size-adjust:100%;
         background:var(--paper-start); color:var(--ink-start); font:600 38px/1.2 Georgia,serif }
       .first-light b { display:flex; align-items:center; gap:10px; letter-spacing:-1px; font-weight:600 }
       .first-light svg { flex-shrink:0 }
       .first-light svg { transform:skew(-7deg) }
-      .first-light i { position:relative; overflow:hidden; width:144px; height:2px; margin:24px auto 0; border-radius:3px }
+      .first-light i { position:absolute; top:calc(50% + 42px); left:calc(50% - 72px); overflow:hidden; width:144px; height:2px; border-radius:3px }
       .first-light i::before,.first-light i::after { content:""; position:absolute; inset:0; background:currentColor; opacity:.14 }
       .first-light i::after { opacity:.85; width:50%; animation:cross-paper 1.35s ease-in-out infinite }
       @keyframes cross-paper { from { transform:translateX(-100%) } to { transform:translateX(200%) } }
       @media (prefers-reduced-motion:reduce) { .first-light i::after { animation:none; width:100%; opacity:.4 } }
     </style>
-    <script type="module" crossorigin src="./assets/index-CHeMHiKR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ubW9OPNC.css">
-  <meta name="dayline-release" content="61a86e3-1798266753878"></head>
+    <script type="module" crossorigin src="./assets/index-J5EWBVT_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CtqZjReD.css">
+  <meta name="dayline-release" content="920d5bb-1798267828775"></head>
   <body>
     <div id="root">
       <div class="first-light" role="status">
         <b><svg viewBox="0 0 32 32" width="46" height="46" fill="currentColor" aria-hidden="true"><path d="M7 4h11a12 12 0 0 1 0 24H2l9-14h6l-5 9h6a7 7 0 1 0 0-14H4z"/></svg>Dayline</b>
         <i></i>
       </div>
-    </div>
+    </div>
   </body>
 </html>
