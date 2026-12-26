@@ -13,10 +13,37 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Dayline</title>
-    <script type="module" crossorigin src="./assets/index-DQG3HwKz.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bqfm3G42.css">
-  <meta name="dayline-release" content="b2c6feb-1798266286020"></head>
+    <script>
+      (() => {
+        let mode;
+        try { mode = localStorage.getItem('dayline-theme'); } catch {}
+        const hour = new Date().getHours();
+        document.documentElement.dataset.theme = mode === 'dark' || (mode !== 'light' && (hour < 6 || hour >= 18)) ? 'dark' : 'light';
+      })();
+    </script>
+    <style>
+      html { --paper-start:#f7f4eb; --ink-start:#304b2c; background:var(--paper-start) }
+      html[data-theme=dark] { --paper-start:#1e1b16; --ink-start:#f4d39a }
+      .first-light { position:fixed; inset:0; display:grid; place-content:center; justify-items:center;
+        background:var(--paper-start); color:var(--ink-start); font:600 38px/1.2 Georgia,serif }
+      .first-light b { display:flex; align-items:center; gap:10px; letter-spacing:-1px; font-weight:600 }
+      .first-light svg { flex-shrink:0 }
+      .first-light svg { transform:skew(-7deg) }
+      .first-light i { position:relative; overflow:hidden; width:144px; height:2px; margin:24px auto 0; border-radius:3px }
+      .first-light i::before,.first-light i::after { content:""; position:absolute; inset:0; background:currentColor; opacity:.14 }
+      .first-light i::after { opacity:.85; width:50%; animation:cross-paper 1.35s ease-in-out infinite }
+      @keyframes cross-paper { from { transform:translateX(-100%) } to { transform:translateX(200%) } }
+      @media (prefers-reduced-motion:reduce) { .first-light i::after { animation:none; width:100%; opacity:.4 } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CHeMHiKR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ubW9OPNC.css">
+  <meta name="dayline-release" content="61a86e3-1798266753878"></head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="first-light" role="status">
+        <b><svg viewBox="0 0 32 32" width="46" height="46" fill="currentColor" aria-hidden="true"><path d="M7 4h11a12 12 0 0 1 0 24H2l9-14h6l-5 9h6a7 7 0 1 0 0-14H4z"/></svg>Dayline</b>
+        <i></i>
+      </div>
+    </div>
   </body>
 </html>
