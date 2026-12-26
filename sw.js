@@ -1,17 +1,39 @@
 const ROOT = self.registration.scope;
 const PREFIX = 'dayline-pwa:' + new URL(ROOT).pathname + ':';
-const CACHE_NAME = PREFIX + '9259c67-1798255104016';
-const SHELL = ["./index.html","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon.svg","./manifest.webmanifest","./assets/ambienceWorker-ZXTEEt6x.js","./assets/browser-b7WaNwFH.js","./assets/flow-orb-reference.svg","./assets/grove-phone.webp","./assets/grove-summer.webp","./assets/index-BONkhpID.js","./assets/index-Cxz7gWa_.css","./assets/library-autumn.webp","./assets/library-phone.webp"];
-const INTEGRITY = {"./index.html":"sha256-3Q1p9l1ToWEe0XZvyJ9rkJfnUL/qjeldkrEXGuxbaZY=","./apple-touch-icon.png":"sha256-vFIh9pbwB4t6T/10AxKE7R0FIWimgzn2Gpf6oUCzRNk=","./icon-192.png":"sha256-9w0UG2yyIiO2i/NylKEYKurb5MlxDQvPbrdspbExtpo=","./icon-512.png":"sha256-0QmzSV6sS9o4WRXiXPcfetf38k/pX0E2DJ9X9YuF1+c=","./icon.svg":"sha256-RfdAVAPNcN+xtzScjLKmG3gebYvOJBFctS2/TpdUvbY=","./manifest.webmanifest":"sha256-iQs+9emC2d8ameficheBONOEevyZ5e5Bq4FjUFTs2+U=","./assets/ambienceWorker-ZXTEEt6x.js":"sha256-xXd9+VSx86ndM6Xo7AA7NpUPexfepsfo6pe6sQ4ZWBA=","./assets/browser-b7WaNwFH.js":"sha256-ZJ/X5vpLg9b3alZ6OD0wgjSCoj0h69Vu0G9K0NPMmzE=","./assets/flow-orb-reference.svg":"sha256-Vtjhpi+EU+vBDLA0n8C2TFztH7QeVcA6eeQ3NUR8c5M=","./assets/grove-phone.webp":"sha256-gzpwfiaszZPgXtjYyZmf1GtnasuYDEWSU/1WO4LhEsU=","./assets/grove-summer.webp":"sha256-I0GqggxVipA6TjubvRW43MesHV/Xgda4/UuIjtg/Ri0=","./assets/index-BONkhpID.js":"sha256-KC6LWmT+y38/87PCLjqr6wsdaRpMe379+6I64nkt4QE=","./assets/index-Cxz7gWa_.css":"sha256-R4yba5wOv81wzO0uZaOBlVn+5CDR6UA6pU744IgyEYk=","./assets/library-autumn.webp":"sha256-YCS1BUiBrqYU+aBXdlhEMrDp1/aWkELaup/xt/wsTA4=","./assets/library-phone.webp":"sha256-A17wH5HuI7vqy581WOs661WzUib7ANCZMDkiyrSq2OU="};
+const CACHE_NAME = PREFIX + 'c1c4dcc-1798255564217';
+const SHELL = ["./index.html","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon.svg","./manifest.webmanifest","./assets/ambienceWorker-ZXTEEt6x.js","./assets/browser-CvjPqktC.js","./assets/flow-orb-reference.svg","./assets/grove-phone.webp","./assets/grove-summer.webp","./assets/index-Bs98IVtP.js","./assets/index-C1q2_MOx.css","./assets/library-autumn.webp","./assets/library-phone.webp"];
+const INTEGRITY = {"./index.html":"sha256-rXU8ecBk24YVPSllV5/va4p+i5fLyBNzDGth/ykYGQE=","./apple-touch-icon.png":"sha256-vFIh9pbwB4t6T/10AxKE7R0FIWimgzn2Gpf6oUCzRNk=","./icon-192.png":"sha256-9w0UG2yyIiO2i/NylKEYKurb5MlxDQvPbrdspbExtpo=","./icon-512.png":"sha256-0QmzSV6sS9o4WRXiXPcfetf38k/pX0E2DJ9X9YuF1+c=","./icon.svg":"sha256-RfdAVAPNcN+xtzScjLKmG3gebYvOJBFctS2/TpdUvbY=","./manifest.webmanifest":"sha256-iQs+9emC2d8ameficheBONOEevyZ5e5Bq4FjUFTs2+U=","./assets/ambienceWorker-ZXTEEt6x.js":"sha256-xXd9+VSx86ndM6Xo7AA7NpUPexfepsfo6pe6sQ4ZWBA=","./assets/browser-CvjPqktC.js":"sha256-7dFY4lzuLRMXkK13Zi3Wc1gSc9w/TO0pJlSJX/nTGjM=","./assets/flow-orb-reference.svg":"sha256-Vtjhpi+EU+vBDLA0n8C2TFztH7QeVcA6eeQ3NUR8c5M=","./assets/grove-phone.webp":"sha256-gzpwfiaszZPgXtjYyZmf1GtnasuYDEWSU/1WO4LhEsU=","./assets/grove-summer.webp":"sha256-I0GqggxVipA6TjubvRW43MesHV/Xgda4/UuIjtg/Ri0=","./assets/index-Bs98IVtP.js":"sha256-2D9WPUQX+4+gV78lSRQ4UaHI104MKSH6t8UMNhWofZA=","./assets/index-C1q2_MOx.css":"sha256-wu8wNdMIvqBDmQhI89dDPPC6unZs0fbt1c5GdHFRr/Y=","./assets/library-autumn.webp":"sha256-YCS1BUiBrqYU+aBXdlhEMrDp1/aWkELaup/xt/wsTA4=","./assets/library-phone.webp":"sha256-A17wH5HuI7vqy581WOs661WzUib7ANCZMDkiyrSq2OU="};
 const index = new URL('./index.html', ROOT).href;
 const named = new Set(SHELL.map(path => new URL(path, ROOT).href));
+
+// Reuse only public shell bytes verified against this release's manifest.
+// The previous worker keeps serving the old complete shell until activation.
+async function reuse(cache, path) {
+  if (path === './index.html' || !INTEGRITY[path] || !caches.match) return false;
+  try {
+    const url = new URL(path, ROOT).href;
+    const hit = await caches.match(url);
+    if (!hit || !hit.ok || hit.type !== 'basic' || hit.redirected) return false;
+    const digest = await crypto.subtle.digest('SHA-256', await hit.clone().arrayBuffer());
+    if ('sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest))) !== INTEGRITY[path]) return false;
+    await cache.put(url, hit);
+    return true;
+  } catch { return false; }
+}
+
+self.addEventListener('message', event => {
+  if (event.data === 'dayline-version' && event.source) {
+    event.source.postMessage({ type:'dayline-version', id:CACHE_NAME.slice(PREFIX.length) });
+  }
+});
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     // Reject cross-release CDN responses, including a cached older index
     // pointing at JS/CSS which this worker is not about to install.
-    await cache.addAll(SHELL.map(path => new Request(new URL(path, ROOT), {
+    const reused = await Promise.all(SHELL.map(path => reuse(cache,path)));
+    await cache.addAll(SHELL.filter((_,i) => !reused[i]).map(path => new Request(new URL(path, ROOT), {
       cache: 'reload', integrity: INTEGRITY[path] || ''
     })));
     const html = await (await cache.match(index)).text();
