@@ -44,8 +44,9 @@
         const now = new Date(), html = document.documentElement;
         let mode, season;
         try {
-          mode = localStorage.getItem('dayline-theme');
-          season = JSON.parse(localStorage.getItem('dayline-campus-v1') || '{}')?.season;
+          const room = new URLSearchParams(location.search).get('room') === '1';
+          mode = localStorage.getItem(room ? 'dayline-room-theme' : 'dayline-theme');
+          season = JSON.parse(localStorage.getItem(room ? 'dayline-room-campus' : 'dayline-campus-v1') || '{}')?.season;
         } catch {}
         const hour = now.getHours();
         html.dataset.theme = mode === 'dark' || (mode !== 'light' && (hour < 6 || hour >= 18)) ? 'dark' : 'light';
@@ -116,9 +117,9 @@
       @keyframes campus-arrive { from { opacity:0 } }
       @keyframes wordmark-arrive { from { opacity:.4 } }
     </style>
-    <script type="module" crossorigin src="./assets/index-dMYRolkK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-fpNpsu-Q.css">
-  <meta name="dayline-release" content="0d4e0b4-1798284584489"></head>
+    <script type="module" crossorigin src="./assets/index-DHvTZJvt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BdX4_C1A.css">
+  <meta name="dayline-release" content="7321d87-1798289657502"></head>
   <body>
     <div id="launch" class="first-light" role="status">
       <b>Dayline</b>
