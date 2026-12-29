@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#23331c" />
     <meta name="referrer" content="no-referrer" />
     <meta name="description" content="Dayline 是一个以今日时间线为核心的学习规划应用。" />
@@ -27,6 +27,17 @@
     <title>Dayline</title>
     <script>
       (() => {
+        // WebKit can dispatch native magnification gestures even over a modal.
+        // Preserve one-finger scrolling, text selection and the photo viewer's controls.
+        {
+          const stopZoom = e => { if (e.cancelable) e.preventDefault(); };
+          const capture = {capture:true, passive:false};
+          document.addEventListener('gesturestart',stopZoom,capture);
+          document.addEventListener('gesturechange',stopZoom,capture);
+          document.addEventListener('touchmove',e => {
+            if (e.touches.length > 1) stopZoom(e);
+          },capture);
+        }
         // Track the visible window during iPad rotation and Stage Manager resizing.
         const fit = () => {
           const v = window.visualViewport, el = document.documentElement;
@@ -66,7 +77,9 @@
     <style>
       html { --paper-start:#f7f4eb; --ink-start:#304b2c; background:var(--paper-start) }
       html[data-theme=dark] { --paper-start:#1e1b16; --ink-start:#f4d39a }
-      html,body,#root { margin:0; height:100%; background:var(--paper-start) }
+      html,body,#root { margin:0; height:100%; min-width:0; min-height:0; background:var(--paper-start) }
+      html,body,#root,dialog { touch-action:pan-x pan-y }
+      html { text-size-adjust:100%; -webkit-text-size-adjust:100% }
       .first-light {
         --photo-start:var(--launch-grove,url("./assets/grove-summer.webp"));
         --crop:76%; --ground:#192b22; --shade:linear-gradient(#14231621,#0c1e1352 28%,#08180eb0 53%,#09180f39 80%,#08140f26);
@@ -117,9 +130,9 @@
       @keyframes campus-arrive { from { opacity:0 } }
       @keyframes wordmark-arrive { from { opacity:.4 } }
     </style>
-    <script type="module" crossorigin src="./assets/index-Cfc8ARAb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CbQNiqB4.css">
-  <meta name="dayline-release" content="3cdff9a-1798525166305"></head>
+    <script type="module" crossorigin src="./assets/index-BWf0nFk3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CuR8_xU-.css">
+  <meta name="dayline-release" content="87515b9-1798540394293"></head>
   <body>
     <div id="launch" class="first-light" role="status">
       <b>Dayline</b>
